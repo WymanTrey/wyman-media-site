@@ -1,4 +1,11 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  async rewrites() {
+    return [
+      // Client website previews live as static pages in public/<client>/index.html
+      { source: '/sayko', destination: '/sayko/index.html' },
+    ];
+  },
+};
 
 export default nextConfig;

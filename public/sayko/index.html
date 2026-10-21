@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body style="margin:0">
+<title>Sayko General Contracting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&family=DM+Mono:wght@500&display=swap">
+<style>
+  /* Layout: a builder's drafting sheet. Wide hero with an elevation drawing, then services, numbers, work, reviews, quote form. Single deliberate light look. */
+  :root{
+    --ground:#EEF0EB; --panel:#FFFFFF; --ink:#17201B; --ink-soft:#4E5A52; --line:#D3D8D0;
+    --forest:#1E3B2F; --forest-2:#2A4E3F; --oak:#B9803F; --oak-soft:#F3E8DA; --on-dark:#EEF0EB; --on-dark-soft:#B8C4BC;
+    --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+    --body:'Source Sans 3',system-ui,-apple-system,sans-serif;
+    --mono:'DM Mono',ui-monospace,Menlo,monospace;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;}
+  a{color:inherit;}
+  .gutter{padding-inline:20px;}
+  .wrap{max-width:1120px;margin:0 auto;}
+
+  .preview{background:var(--oak-soft);border-bottom:1px solid var(--line);font-size:14px;padding-block:9px;}
+  .preview .wrap{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;}
+  .preview b{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--oak);}
+
+  header.top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding-block:12px;}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .mark{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .mark .sq{width:40px;height:40px;background:var(--forest);color:var(--on-dark);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:24px;}
+  .mark .name{font-family:var(--display);font-weight:900;font-size:24px;letter-spacing:.04em;line-height:1;}
+  .mark .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+  nav{display:flex;gap:22px;font-weight:600;font-size:15px;flex-wrap:wrap;}
+  nav a{text-decoration:none;color:var(--ink-soft);}
+  nav a:hover{color:var(--forest);}
+  .call{background:var(--forest);color:var(--on-dark);text-decoration:none;font-weight:700;padding:10px 16px;font-size:15px;white-space:nowrap;}
+  .call:hover{background:var(--forest-2);}
+
+  .hero{background:var(--forest);color:var(--on-dark);padding-block:64px 56px;position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(238,240,235,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(238,240,235,.06) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--oak);margin:0 0 14px;}
+  h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,8vw,5.6rem);line-height:.9;letter-spacing:.01em;margin:0 0 20px;text-transform:uppercase;text-wrap:balance;}
+  h1 em{font-style:normal;color:var(--oak);}
+  .hero p.lede{color:var(--on-dark-soft);font-size:1.12rem;max-width:46ch;margin:0 0 28px;}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 22px;font-size:16px;border:2px solid transparent;}
+  .btn.oak{background:var(--oak);color:var(--ink);}
+  .btn.oak:hover{filter:brightness(1.07);}
+  .btn.ghost{border-color:var(--on-dark-soft);color:var(--on-dark);}
+  .btn.ghost:hover{border-color:var(--on-dark);}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-family:var(--mono);font-size:12.5px;color:var(--on-dark-soft);}
+  .trust span::before{content:"■ ";color:var(--oak);}
+  .drawing{width:100%;max-width:100%;height:auto;}
+  .drawing text{font-family:'DM Mono',ui-monospace,monospace;font-size:11px;fill:#B8C4BC;}
+
+  section{padding-block:72px;}
+  .head{display:flex;flex-direction:column;gap:8px;margin-bottom:34px;max-width:640px;}
+  .head .eyebrow{color:var(--oak);margin:0;}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.2rem);line-height:.95;text-transform:uppercase;margin:0;text-wrap:balance;}
+  .head p{color:var(--ink-soft);margin:0;}
+
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+  .svc{background:var(--panel);padding:24px 22px;display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .svc .no{font-family:var(--mono);font-size:11.5px;color:var(--oak);letter-spacing:.08em;}
+  .svc h3{font-family:var(--display);font-weight:800;font-size:1.55rem;text-transform:uppercase;margin:0;line-height:1;}
+  .svc p{margin:0;color:var(--ink-soft);font-size:15.5px;}
+
+  .numbers{background:var(--panel);border-block:1px solid var(--line);padding-block:44px;}
+  .numbers .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;}
+  .stat .big{font-family:var(--display);font-weight:900;font-size:3.6rem;line-height:1;color:var(--forest);font-variant-numeric:tabular-nums;}
+  .stat .lbl{font-weight:600;}
+  .stat .src{font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.04em;}
+
+  .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
+  .tile{display:flex;flex-direction:column;gap:10px;min-width:0;}
+  .frame{aspect-ratio:4/3;max-width:100%;background:var(--panel);border:1px dashed #A9B3AA;position:relative;display:grid;place-items:center;}
+  .frame::before,.frame::after{content:"";position:absolute;width:18px;height:18px;border-color:var(--oak);border-style:solid;}
+  .frame::before{top:10px;left:10px;border-width:2px 0 0 2px;}
+  .frame::after{bottom:10px;right:10px;border-width:0 2px 2px 0;}
+  .frame span{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;}
+  .tile h3{font-family:var(--display);font-weight:800;font-size:1.35rem;text-transform:uppercase;margin:0;line-height:1;}
+  .tile p{margin:0;color:var(--ink-soft);font-size:15px;}
+  .note{margin-top:20px;font-size:14.5px;color:var(--ink-soft);}
+
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+  .rev{background:var(--panel);border-left:4px solid var(--oak);padding:24px;display:flex;flex-direction:column;gap:12px;}
+  .stars{color:var(--oak);letter-spacing:2px;font-size:18px;}
+  .rev blockquote{margin:0;font-size:1.08rem;}
+  .rev .who{font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
+
+  .quote-sec{background:var(--forest);color:var(--on-dark);}
+  .quote-sec .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start;}
+  .quote-sec h2{color:var(--on-dark);}
+  .quote-sec .head p{color:var(--on-dark-soft);}
+  .contact-lines{display:flex;flex-direction:column;gap:14px;margin-top:8px;}
+  .contact-lines div{font-family:var(--mono);font-size:13px;color:var(--on-dark-soft);letter-spacing:.04em;text-transform:uppercase;}
+  .contact-lines strong{display:block;font-family:var(--body);font-size:1.3rem;color:var(--on-dark);text-transform:none;letter-spacing:0;}
+  form{background:var(--panel);color:var(--ink);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  form .full{grid-column:1 / -1;}
+  label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14.5px;}
+  input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #BFC7C0;background:#FAFBF9;color:var(--ink);width:100%;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--oak);outline-offset:1px;border-color:var(--oak);}
+  textarea{min-height:110px;resize:vertical;}
+  .consent{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:13.5px;color:var(--ink-soft);}
+  .consent input{width:auto;margin-top:3px;}
+  button.submit{grid-column:1 / -1;background:var(--oak);color:var(--ink);border:0;font:inherit;font-weight:700;font-size:17px;padding:15px;cursor:pointer;}
+  button.submit:hover{filter:brightness(1.06);}
+  .sent{grid-column:1 / -1;background:var(--oak-soft);padding:14px 16px;font-size:15px;}
+
+  footer{background:var(--ink);color:var(--on-dark-soft);padding-block:28px;font-size:14px;}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  footer b{color:var(--on-dark);}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--oak);outline-offset:3px;}
+  @media (max-width:860px){
+    .hero .wrap,.quote-sec .wrap{grid-template-columns:1fr;}
+    nav{display:none;}
+  }
+  @media (max-width:520px){ form{grid-template-columns:1fr;} body{font-size:16px;} }
+</style>
+
+<div class="preview gutter"><div class="wrap"><b>Preview</b><span>A website concept built for Sayko General Contracting by Trey Wyman, Wyman Media.</span></div></div>
+
+<header class="top gutter">
+  <div class="wrap">
+    <a class="mark" href="#top">
+      <span class="sq">S</span>
+      <span><span class="name">SAYKO</span><br><span class="sub">General Contracting</span></span>
+    </a>
+    <nav><a href="#services">Services</a><a href="#work">Our Work</a><a href="#reviews">Reviews</a><a href="#quote">Contact</a></nav>
+    <a class="call" href="tel:+17016109326">(701) 610-9326</a>
+  </div>
+</header>
+
+<div class="hero gutter" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Grand Forks, North Dakota</p>
+      <h1>Built right.<br><em>Built local.</em></h1>
+      <p class="lede">Kitchens, bathrooms, basements, additions, roofing, and siding, done by the local contractor Grand Forks has been recommending to their neighbors for over a decade.</p>
+      <div class="ctas">
+        <a class="btn oak" href="#quote">Request a Free Quote</a>
+        <a class="btn ghost" href="tel:+17016109326">Call (701) 610-9326</a>
+      </div>
+      <div class="trust"><span>A+ BBB rating</span><span>100+ permitted projects</span><span>Residential &amp; commercial</span></div>
+    </div>
+    <svg class="drawing" viewBox="0 0 440 340" role="img" aria-label="Line drawing of a house front elevation with dimension marks">
+      <g fill="none" stroke="#EEF0EB" stroke-width="2" stroke-linejoin="round">
+        <polyline points="60,150 220,46 380,150"/>
+        <rect x="80" y="140" width="280" height="150"/>
+        <rect x="112" y="178" width="58" height="52"/><line x1="141" y1="178" x2="141" y2="230"/><line x1="112" y1="204" x2="170" y2="204"/>
+        <rect x="270" y="178" width="58" height="52"/><line x1="299" y1="178" x2="299" y2="230"/><line x1="270" y1="204" x2="328" y2="204"/>
+        <rect x="196" y="200" width="48" height="90"/><circle cx="234" cy="248" r="2.5" fill="#EEF0EB"/>
+        <rect x="290" y="62" width="22" height="46"/>
+      </g>
+      <g stroke="#B9803F" stroke-width="1.4" fill="none">
+        <line x1="80" y1="314" x2="360" y2="314"/><line x1="80" y1="306" x2="80" y2="322"/><line x1="360" y1="306" x2="360" y2="322"/>
+        <line x1="396" y1="140" x2="396" y2="290"/><line x1="388" y1="140" x2="404" y2="140"/><line x1="388" y1="290" x2="404" y2="290"/>
+        <line x1="42" y1="150" x2="42" y2="290" stroke-dasharray="4 4"/>
+      </g>
+      <text x="196" y="333">36'-0"</text>
+      <text x="402" y="220" transform="rotate(90 402 220)">10'-0"</text>
+      <text x="80" y="30">FRONT ELEVATION · 1/4" = 1'-0"</text>
+    </svg>
+  </div>
+</div>
+
+<section id="services" class="gutter">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">What we build</p><h2>From a shower door to a full addition</h2><p>One contractor for the whole job, start to finish.</p></div>
+    <div class="services">
+      <div class="svc"><span class="no">01</span><h3>Kitchen Remodels</h3><p>Cabinets, layouts, and finishes. Our most requested job.</p></div>
+      <div class="svc"><span class="no">02</span><h3>Bathroom Remodels</h3><p>Full remodels down to shower glass, doors, and panels.</p></div>
+      <div class="svc"><span class="no">03</span><h3>Basement Finishing</h3><p>Turn unused space into living space.</p></div>
+      <div class="svc"><span class="no">04</span><h3>Additions</h3><p>Garage and home additions, framed and finished.</p></div>
+      <div class="svc"><span class="no">05</span><h3>Roofing</h3><p>Repairs and full replacements built for North Dakota winters.</p></div>
+      <div class="svc"><span class="no">06</span><h3>Siding</h3><p>New siding that protects the house and changes how it looks.</p></div>
+      <div class="svc"><span class="no">07</span><h3>Decks, Stairs &amp; Railings</h3><p>Outdoor space that's solid and built to code.</p></div>
+      <div class="svc"><span class="no">08</span><h3>Custom Carpentry</h3><p>Cabinet installs, trim, and detailed interior finish work.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="numbers gutter">
+  <div class="wrap">
+    <div class="stat"><div class="big">100+</div><div class="lbl">Permitted projects completed</div><div class="src">Building permit records</div></div>
+    <div class="stat"><div class="big">Top 9%</div><div class="lbl">Of North Dakota contractors</div><div class="src">BuildZoom contractor score</div></div>
+    <div class="stat"><div class="big">A+</div><div class="lbl">BBB rating</div><div class="src">Zero complaints in 3 years</div></div>
+    <div class="stat"><div class="big">10+</div><div class="lbl">Years serving Grand Forks</div><div class="src">Mostly by word of mouth</div></div>
+  </div>
+</div>
+
+<section id="work" class="gutter">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Recent work</p><h2>Jobs around Grand Forks</h2><p>A few of the projects we've built lately.</p></div>
+    <div class="work">
+      <div class="tile"><div class="frame"><span>Project photo</span></div><h3>Garage &amp; Home Addition</h3><p>New garage and living space, framed to finish.</p></div>
+      <div class="tile"><div class="frame"><span>Project photo</span></div><h3>Basement Finish</h3><p>A full basement turned into finished living space.</p></div>
+      <div class="tile"><div class="frame"><span>Project photo</span></div><h3>Kitchen Remodel</h3><p>New cabinets, counters, and layout.</p></div>
+      <div class="tile"><div class="frame"><span>Project photo</span></div><h3>Shower Glass Install</h3><p>Glass shower door and side panel.</p></div>
+      <div class="tile"><div class="frame"><span>Project photo</span></div><h3>Siding Replacement</h3><p>New siding on a Grand Forks home.</p></div>
+      <div class="tile"><div class="frame"><span>Project photo</span></div><h3>Roof Replacement</h3><p>Tear-off and new roof, cleaned up same day.</p></div>
+    </div>
+    <p class="note">Preview note: these frames are where your real project photos go.</p>
+  </div>
+</section>
+
+<section id="reviews" class="gutter" style="padding-top:0;">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Reviews</p><h2>What customers say</h2></div>
+    <div class="reviews">
+      <div class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"Installed shower glass, door, and side panel and did excellent work! Clean, quick, and friendly. Appreciate the great work and would hire again!"</blockquote><div class="who">panzarx · Houzz · March 2026</div></div>
+      <div class="rev"><div class="stars" aria-label="4 out of 5 stars">★★★★☆</div><blockquote>"Received services for siding job on my house. Very professional, honest. Appreciated the clean language of the contractors. Would definitely use them again!"</blockquote><div class="who">hrlund · Houzz · July 2014</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="quote" class="quote-sec gutter">
+  <div class="wrap">
+    <div>
+      <div class="head"><p class="eyebrow">Get started</p><h2>Request a free quote</h2><p>Tell us about the job and we'll get back to you, even when we're out on a site.</p></div>
+      <div class="contact-lines">
+        <div>Call or text<strong>(701) 610-9326</strong></div>
+        <div>Service area<strong>Grand Forks &amp; the surrounding area</strong></div>
+      </div>
+    </div>
+    <form id="qf" novalidate>
+      <label>First name<input id="q-first" type="text" autocomplete="given-name"></label>
+      <label>Last name<input id="q-last" type="text" autocomplete="family-name"></label>
+      <label>Phone<input id="q-phone" type="tel" autocomplete="tel"></label>
+      <label>Email<input id="q-email" type="email" autocomplete="email"></label>
+      <label class="full">Service needed
+        <select id="q-service">
+          <option>Kitchen remodel</option><option>Bathroom remodel</option><option>Basement finishing</option><option>Addition</option>
+          <option>Roofing</option><option>Siding</option><option>Deck, stairs, or railing</option><option>Custom carpentry</option><option>Something else</option>
+        </select>
+      </label>
+      <label class="full">Tell us about the job<textarea id="q-details"></textarea></label>
+      <label class="full consent"><input id="q-consent" type="checkbox"> I agree to receive text messages from Sayko General Contracting about my request. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out.</label>
+      <button class="submit" type="submit">Request My Free Quote</button>
+      <div class="sent" id="sent" hidden>Preview only. On the live site, this request goes straight to Aaron's phone, and the customer gets a text right back letting them know it came through.</div>
+    </form>
+  </div>
+</section>
+
+<footer class="gutter">
+  <div class="wrap"><span><b>Sayko General Contracting, Inc.</b> · Grand Forks, ND</span><span>(701) 610-9326</span></div>
+</footer>
+
+<script>
+  document.getElementById('qf').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('sent').hidden = false;
+  });
+</script>
+
+</body>
+</html>
