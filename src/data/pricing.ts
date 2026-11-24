@@ -3,7 +3,7 @@ import { IPricing } from "@/types";
 export const tiers: IPricing[] = [
     {
         name: 'Everything Included',
-        price: 49,
+        price: 297,
         features: [
             'Custom professional website',
             'Online booking calendar',
