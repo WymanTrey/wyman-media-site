@@ -5,7 +5,7 @@ export const businessDetails = {
     location: 'Grand Forks, North Dakota',
     address: '116 Fenton Ave, Grand Forks, ND 58203',
     email: 'Wymantrey4@gmail.com',
-    phone: '+1 (701) 317-6951',
+    phone: '+1 (701) 414-6010',
     effectiveDate: 'October 13, 2026',
 }
 

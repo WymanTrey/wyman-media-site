@@ -35,7 +35,7 @@ export const footerDetails: {
         }
     ],
     email: 'Wymantrey4@gmail.com',
-    telephone: '+1 (701) 317-6951',
+    telephone: '+1 (701) 414-6010',
     socials: {
         facebook: 'https://facebook.com',
         instagram: 'https://www.instagram.com',
