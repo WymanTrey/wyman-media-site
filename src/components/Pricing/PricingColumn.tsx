@@ -12,7 +12,7 @@ const PricingColumn: React.FC<Props> = ({ tier, highlight }: Props) => {
     const { name, price, features } = tier;
 
     return (
-        <div className={clsx("w-full max-w-sm mx-auto bg-white rounded-2xl border border-gray-200 lg:max-w-full overflow-hidden hover:shadow-xl transition-shadow duration-200", { "shadow-lg": highlight })}>
+        <div className={clsx("w-full max-w-sm mx-auto glass glass-hover rounded-2xl lg:max-w-full overflow-hidden", { "shadow-lg": highlight })}>
             <div className="h-2 w-full bg-gradient-to-r from-primary to-secondary" />
             <div className="p-6 border-b border-gray-200">
                 <h3 className="text-2xl font-semibold mb-4">{name}</h3>

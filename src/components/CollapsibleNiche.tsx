@@ -41,7 +41,7 @@ const CollapsibleNiche: React.FC<React.PropsWithChildren<Props>> = ({ id, label,
     }, [id]);
 
     return (
-        <div id={id} ref={ref} className="bg-gray-50 scroll-mt-20">
+        <div id={id} ref={ref} className="scroll-mt-20">
             <button
                 type="button"
                 onClick={() => setOpen((o) => !o)}

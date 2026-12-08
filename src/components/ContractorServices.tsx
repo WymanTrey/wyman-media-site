@@ -9,7 +9,7 @@ const ContractorServices: React.FC = () => {
                 {contractorServices.map((service) => (
                     <div
                         key={service.title}
-                        className="flex flex-col p-5 rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200"
+                        className="flex flex-col p-5 rounded-2xl glass glass-hover"
                     >
                         <div className="w-11 h-11 rounded-full bg-secondary/10 text-secondary flex items-center justify-center mb-3">
                             {service.icon}
@@ -21,24 +21,26 @@ const ContractorServices: React.FC = () => {
                 ))}
             </div>
 
-            {contractorAddOns.map((addOn) => (
-                <div
-                    key={addOn.title}
-                    className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50"
-                >
-                    <div className="w-11 h-11 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-                        {addOn.icon}
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+                {contractorAddOns.map((addOn) => (
+                    <div
+                        key={addOn.title}
+                        className="flex gap-4 p-5 rounded-2xl glass glass-hover ring-1 ring-[rgba(232,98,44,0.25)]"
+                    >
+                        <div className="w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center shadow-md">
+                            {addOn.icon}
+                        </div>
+                        <div className="flex-1">
+                            <span className="inline-block bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-1.5">
+                                Optional add-on
+                            </span>
+                            <h3 className="text-base font-semibold">{addOn.title}</h3>
+                            <p className="text-sm text-foreground-accent mb-2">{addOn.description}</p>
+                            <p className="text-sm font-medium text-primary">Ask us for pricing</p>
+                        </div>
                     </div>
-                    <div className="flex-1">
-                        <span className="inline-block bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-1.5">
-                            Optional add-on
-                        </span>
-                        <h3 className="text-base font-semibold">{addOn.title}</h3>
-                        <p className="text-sm text-foreground-accent">{addOn.description}</p>
-                    </div>
-                    <p className="text-sm font-medium text-foreground-accent sm:text-right">Ask us for pricing</p>
-                </div>
-            ))}
+                ))}
+            </div>
         </div>
     );
 };

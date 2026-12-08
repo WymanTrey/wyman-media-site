@@ -5,7 +5,7 @@ import { businessDetails } from '@/data/legal';
 // Compact founder card, shown inside the hero so visitors see who they're dealing with right away.
 const MeetTrey: React.FC = () => {
     return (
-        <div id="about" className="mt-8 mx-auto max-w-xl flex items-center gap-4 text-left p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+        <div id="about" className="mt-8 mx-auto max-w-xl flex items-center gap-4 text-left p-4 rounded-2xl glass-dark">
             <Image
                 src="/images/trey-wyman.jpg"
                 alt="Trey Wyman, founder of Wyman Media"

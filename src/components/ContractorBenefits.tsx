@@ -14,7 +14,7 @@ const ContractorBenefits: React.FC = () => {
             <p className="mb-8 text-center">One simple monthly price, no setup fee. We build it, run it, and keep it working while you&apos;re on the job.</p>
             <div className="grid gap-5 md:grid-cols-3">
                 {contractorBenefits.map((benefit) => (
-                    <div key={benefit.title} className="p-6 rounded-2xl border border-gray-100 bg-white shadow-sm">
+                    <div key={benefit.title} className="p-6 rounded-2xl glass">
                         <h3 className="text-lg font-semibold mb-1.5">{benefit.title}</h3>
                         <p className="text-sm text-foreground-accent mb-4">{benefit.description}</p>
                         <ul className="space-y-3">

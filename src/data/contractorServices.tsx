@@ -10,6 +10,7 @@ import {
     FiRepeat,
     FiStar,
     FiShare2,
+    FiCpu,
 } from "react-icons/fi";
 
 import { IService } from "@/types";
@@ -84,5 +85,11 @@ export const contractorAddOns: IService[] = [
         description: "We post your jobs to Facebook and Instagram on a regular schedule, so you stay top of mind without lifting a finger.",
         why: "Optional add-on. Ask us for pricing.",
         icon: <FiShare2 size={24} />,
+    },
+    {
+        title: "AI Chat Assistant",
+        description: "An AI assistant on your website that answers customer questions day or night, grabs their name and number, and sends the lead straight to your phone. Like the chat bubble on this site.",
+        why: "Optional add-on. Ask us for pricing.",
+        icon: <FiCpu size={24} />,
     },
 ];

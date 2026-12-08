@@ -5,7 +5,7 @@ import { FiArrowUpRight } from 'react-icons/fi';
 const ContractorWork: React.FC = () => {
     return (
         <div className="max-w-2xl mx-auto">
-            <div className="rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 overflow-hidden bg-white mb-6">
+            <div className="rounded-2xl glass glass-hover overflow-hidden mb-6">
                 <div className="h-2 w-full bg-gradient-to-r from-secondary to-primary" />
                 <div className="px-6 py-2 text-xs font-semibold uppercase tracking-wide bg-secondary/10 text-secondary">
                     ● Live Example
@@ -26,7 +26,7 @@ const ContractorWork: React.FC = () => {
                 </div>
             </div>
 
-            <div className="text-center rounded-2xl border border-gray-100 shadow-sm p-8 bg-white">
+            <div className="text-center rounded-2xl glass p-8">
                 <h3 className="text-lg font-bold mb-2">We&apos;re taking on our first contractor clients now.</h3>
                 <p className="text-foreground-accent mb-4">
                     No real contractor client sites live yet — the example above shows exactly what yours would look like.

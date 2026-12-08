@@ -44,7 +44,7 @@ const OurWork: React.FC = () => {
             {workItems.map((item) => (
                 <div
                     key={item.name}
-                    className="rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 overflow-hidden max-w-2xl mx-auto bg-white mb-8 last:mb-0"
+                    className="rounded-2xl glass glass-hover overflow-hidden max-w-2xl mx-auto mb-8 last:mb-0"
                 >
                     <div className="h-2 w-full bg-gradient-to-r from-secondary to-primary" />
                     <div

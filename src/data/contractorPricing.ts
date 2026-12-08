@@ -18,5 +18,6 @@ export const contractorTier: IPackagePricing = {
     ],
     addOns: [
         'Social media management (Facebook + Instagram)',
+        'AI chat assistant that answers customers 24/7',
     ],
 }

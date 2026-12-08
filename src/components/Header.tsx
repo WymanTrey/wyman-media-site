@@ -22,7 +22,7 @@ const Header: React.FC = () => {
     return (
         <header className="bg-transparent fixed top-0 left-0 right-0 md:absolute z-50 mx-auto w-full">
             <Container className="!px-0">
-                <nav className="shadow-md md:shadow-none bg-white md:bg-white/5 md:backdrop-blur-md mx-auto flex justify-between items-center py-2 px-5 md:py-6">
+                <nav className="shadow-md md:shadow-none bg-white/85 backdrop-blur-xl md:bg-white/5 md:backdrop-blur-md mx-auto flex justify-between items-center py-2 px-5 md:py-6">
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-2">
                         <Logomark className="min-w-fit w-7 h-7" />
@@ -41,7 +41,7 @@ const Header: React.FC = () => {
                             </li>
                         ))}
                         <li>
-                            <Link href={ctaDetails.bookingUrl} target="_blank" rel="noopener noreferrer" className="text-white bg-primary hover:bg-primary-accent hover:scale-105 px-8 py-3 rounded-full transition-all duration-200">
+                            <Link href={ctaDetails.bookingUrl} target="_blank" rel="noopener noreferrer" className="text-white btn-gloss bg-primary hover:bg-primary-accent hover:scale-105 px-8 py-3 rounded-full transition-all duration-200">
                                 Get Started
                             </Link>
                         </li>
@@ -77,7 +77,7 @@ const Header: React.FC = () => {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
             >
-                <div id="mobile-menu" className="md:hidden bg-white shadow-lg">
+                <div id="mobile-menu" className="md:hidden bg-white/90 backdrop-blur-xl shadow-lg">
                     <ul className="flex flex-col space-y-4 pt-1 pb-6 px-6">
                         {menuItems.map(item => (
                             <li key={item.text}>
@@ -87,7 +87,7 @@ const Header: React.FC = () => {
                             </li>
                         ))}
                         <li>
-                            <Link href={ctaDetails.bookingUrl} target="_blank" rel="noopener noreferrer" className="text-white bg-primary hover:bg-primary-accent px-5 py-2 rounded-full block w-fit" onClick={toggleMenu}>
+                            <Link href={ctaDetails.bookingUrl} target="_blank" rel="noopener noreferrer" className="text-white btn-gloss bg-primary hover:bg-primary-accent px-5 py-2 rounded-full block w-fit" onClick={toggleMenu}>
                                 Get Started
                             </Link>
                         </li>

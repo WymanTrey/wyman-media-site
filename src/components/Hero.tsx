@@ -20,6 +20,10 @@ const Hero: React.FC = () => {
                     }}
                 />
                 <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_35%,#000_50%,transparent_100%)] bg-hero-background" />
+                {/* Soft colored glows for a glossy, lit-up feel */}
+                <div className="absolute -top-40 -left-32 w-[34rem] h-[34rem] rounded-full bg-[rgba(14,154,166,0.45)] blur-3xl" />
+                <div className="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full bg-[rgba(232,98,44,0.35)] blur-3xl" />
+                <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/10 to-transparent" />
             </div>
 
             <div className="text-center max-w-3xl mx-auto">
@@ -31,10 +35,10 @@ const Hero: React.FC = () => {
                 <p className="mt-4 text-white/80 max-w-xl mx-auto">{heroDetails.subheading}</p>
 
                 <div className="mt-8 flex flex-col sm:flex-row items-center justify-center sm:gap-4 gap-3 w-fit mx-auto">
-                    <Link href="#contractors" className="text-white bg-secondary hover:bg-secondary/90 shadow-lg shadow-secondary/30 hover:scale-105 px-8 py-3 rounded-full transition-all duration-200 font-semibold w-full sm:w-auto text-center">
+                    <Link href="#contractors" className="text-white btn-gloss bg-secondary hover:bg-secondary/90 shadow-lg shadow-secondary/30 hover:scale-105 px-8 py-3 rounded-full transition-all duration-200 font-semibold w-full sm:w-auto text-center">
                         I&apos;m a contractor
                     </Link>
-                    <Link href="#beauty-spas" className="text-white bg-primary hover:bg-primary-accent shadow-lg shadow-primary/30 hover:scale-105 px-8 py-3 rounded-full transition-all duration-200 font-semibold w-full sm:w-auto text-center">
+                    <Link href="#beauty-spas" className="text-white btn-gloss bg-primary hover:bg-primary-accent shadow-lg shadow-primary/30 hover:scale-105 px-8 py-3 rounded-full transition-all duration-200 font-semibold w-full sm:w-auto text-center">
                         I run a salon, barbershop, or spa
                     </Link>
                 </div>

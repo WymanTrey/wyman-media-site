@@ -9,6 +9,7 @@ const CTA: React.FC = () => {
                 <div className="h-full w-full">
                     <div className="rounded-3xl opacity-95 absolute inset-0 -z-10 h-full w-full bg-hero-background bg-[linear-gradient(to_right,rgba(14,154,166,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(232,98,44,0.10)_1px,transparent_1px)] bg-[size:6rem_4rem]">
                         <div className="rounded-3xl absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_600px_at_50%_500px,rgba(232,98,44,0.25),transparent)]"></div>
+                        <div className="rounded-3xl absolute inset-0 glass-dark"></div>
                     </div>
 
                     <div className="h-full flex flex-col items-center justify-center text-white text-center px-5">
@@ -17,7 +18,7 @@ const CTA: React.FC = () => {
                         <p className="mx-auto max-w-xl md:px-5">{ctaDetails.subheading}</p>
 
                         <div className="mt-6 flex flex-col sm:flex-row items-center sm:gap-4">
-                        <Link href={ctaDetails.bookingUrl} target="_blank" rel="noopener noreferrer" className="text-white bg-primary hover:bg-primary-accent shadow-lg shadow-primary/30 hover:scale-105 px-8 py-3 rounded-full transition-all duration-200 font-semibold">
+                        <Link href={ctaDetails.bookingUrl} target="_blank" rel="noopener noreferrer" className="text-white btn-gloss bg-primary hover:bg-primary-accent shadow-lg shadow-primary/30 hover:scale-105 px-8 py-3 rounded-full transition-all duration-200 font-semibold">
                             Get My Free Preview
                         </Link>
                         </div>

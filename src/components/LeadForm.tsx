@@ -118,7 +118,7 @@ const LeadForm: React.FC = () => {
                 <p role="alert" className="text-base text-red-700">{error} You can also call or text {businessDetails.phone}.</p>
             )}
 
-            <button type="submit" disabled={status === 'sending'} className="text-white bg-primary hover:bg-primary-accent disabled:opacity-60 px-8 py-3 rounded-full transition-all duration-200 font-semibold">
+            <button type="submit" disabled={status === 'sending'} className="text-white btn-gloss bg-primary hover:bg-primary-accent disabled:opacity-60 px-8 py-3 rounded-full transition-all duration-200 font-semibold">
                 {status === 'sending' ? 'Sending...' : 'Get My Free Preview'}
             </button>
         </form>
