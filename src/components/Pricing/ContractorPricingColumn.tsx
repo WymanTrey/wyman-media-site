@@ -7,7 +7,7 @@ interface Props {
 }
 
 const ContractorPricingColumn: React.FC<Props> = ({ tier }: Props) => {
-    const { name, monthly, features } = tier;
+    const { name, monthly, features, addOns } = tier;
 
     return (
         <div className="w-full max-w-sm mx-auto bg-white rounded-2xl border border-gray-200 lg:max-w-full overflow-hidden shadow-lg">
@@ -36,6 +36,19 @@ const ContractorPricingColumn: React.FC<Props> = ({ tier }: Props) => {
                         </li>
                     ))}
                 </ul>
+                {addOns && addOns.length > 0 && (
+                    <div className="border-t border-dashed border-gray-300 pt-5">
+                        <p className="font-bold mb-3 uppercase tracking-wide text-sm">Optional Add-On</p>
+                        <ul className="space-y-3">
+                            {addOns.map((addOn, index) => (
+                                <li key={index} className="flex items-center">
+                                    <span className="h-5 w-5 mr-2 shrink-0 rounded-full border-2 border-primary text-primary text-xs font-bold flex items-center justify-center">+</span>
+                                    <span className="text-foreground-accent">{addOn}: ask for pricing</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
             </div>
         </div>
     )

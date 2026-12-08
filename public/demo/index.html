@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Wyman Media · Missed Call Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@700;900&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a 9:16 vertical "story" video, centered. Scenes swap on a timeline: missed call → instant text → AI conversation → lead alert → pipeline → review → end card. Single dark look. */
+:root{
+  --blue:#0E9AA6; --blue-2:#13B3C0; --sky:#7FD3DA; --orange:#E8622C;
+  --bg:#0F1114; --stage:#16191E; --ink:#F2F4F7; --ink-2:#AEB5BF;
+  --display:"Roboto",Arial,Helvetica,sans-serif;
+  --body:"Nunito Sans",Avenir,system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);display:grid;place-items:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden}
+.stage{position:relative;width:min(100vw,calc(100vh * 9 / 16));height:min(100vh,calc(100vw * 16 / 9));background:radial-gradient(120% 80% at 50% 0%,#15333a 0%,var(--stage) 55%);overflow:hidden}
+.top{position:absolute;left:0;right:0;top:0;padding:4% 5% 0;z-index:20;display:flex;align-items:center;justify-content:space-between}
+.top img{height:9cqh;max-height:70px;width:auto}
+.bm{display:flex;align-items:center;gap:1.2cqh;font-family:var(--display);font-weight:900;font-size:2.8cqh;letter-spacing:-.01em}
+.bm svg{width:4.4cqh;height:4.4cqh}
+.bm.big{flex-direction:column;gap:1.6cqh;font-size:5cqh}
+.bm.big svg{width:12cqh;height:12cqh}
+.jobart{background:radial-gradient(120% 90% at 30% 20%,#33505a 0%,#1b262c 60%,#13191d 100%)!important;display:grid;place-items:center}
+.jobart .ji{font-size:13cqh;filter:drop-shadow(0 1.5cqh 2cqh rgba(0,0,0,.5))}
+.jobart .jl{position:absolute;left:5%;bottom:6%;font-size:1.7cqh;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.stage{container-type:size}
+.prog{position:absolute;left:5%;right:5%;top:2%;height:4px;border-radius:4px;background:rgba(255,255,255,.15);z-index:21;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--sky)}
+.tag{font-size:2.1cqh;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);background:rgba(127,211,218,.12);border:1px solid rgba(127,211,218,.35);padding:.6cqh 1.6cqh;border-radius:99px}
+
+.scene{position:absolute;inset:0;padding:16cqh 6% 8cqh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2.2cqh;opacity:0;transform:translateY(3%);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.scene.on{opacity:1;transform:none}
+.cap{font-family:var(--display);font-weight:900;font-size:4.6cqh;line-height:1.08;text-align:center;letter-spacing:-.01em;text-wrap:balance}
+.cap em{font-style:normal;color:var(--sky)}
+.cap .o{color:var(--orange)}
+.sub{font-size:2.5cqh;color:var(--ink-2);text-align:center;max-width:90%;line-height:1.35}
+
+/* phone */
+.phone{width:72%;aspect-ratio:9/16.5;max-height:58cqh;background:#000;border-radius:5cqh;padding:1.4cqh;box-shadow:0 3cqh 6cqh rgba(0,0,0,.55),0 0 0 2px #2a2d33;flex:none}
+.scr{width:100%;height:100%;background:#F2F2F7;border-radius:4cqh;overflow:hidden;display:flex;flex-direction:column;color:#111}
+.scr.dark{background:#111317;color:#fff}
+.sbar{display:flex;justify-content:space-between;padding:1.2cqh 2.4cqh .6cqh;font-size:1.6cqh;font-weight:800}
+.chat-h{text-align:center;font-size:1.7cqh;font-weight:800;color:#555;padding-bottom:.8cqh;border-bottom:1px solid #ddd}
+.chat-h small{display:block;font-weight:600;color:#888;font-size:1.4cqh}
+.msgs{flex:1;display:flex;flex-direction:column;gap:1cqh;padding:1.4cqh;overflow:hidden;justify-content:flex-end}
+.b{max-width:84%;padding:1cqh 1.5cqh;border-radius:2.2cqh;font-size:1.75cqh;line-height:1.32;opacity:0;transform:translateY(1.2cqh) scale(.97);transition:opacity .35s,transform .35s}
+.b.in{opacity:1;transform:none}
+.b.them{align-self:flex-end;background:#0A84FF;color:#fff;border-bottom-right-radius:.6cqh}
+.b.us{align-self:flex-start;background:#E5E5EA;color:#111;border-bottom-left-radius:.6cqh}
+.b .who{display:block;font-size:1.25cqh;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:.3cqh}
+.typing{align-self:flex-start;background:#E5E5EA;border-radius:2cqh;padding:1.1cqh 1.6cqh;display:none;gap:.5cqh}
+.typing.on{display:flex}
+.typing i{width:.8cqh;height:.8cqh;border-radius:50%;background:#8E8E93;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-.4cqh)}}
+
+/* incoming call */
+.call{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6cqh 2cqh 5cqh;background:linear-gradient(#2b3440,#11151b);color:#fff;border-radius:4cqh}
+.call .num{font-size:3cqh;font-weight:800;text-align:center}
+.call .lbl{font-size:1.7cqh;color:#c8ced6;text-align:center;margin-top:.6cqh}
+.call .btns{display:flex;gap:9cqh}
+.call .btns span{width:7.5cqh;height:7.5cqh;border-radius:50%;display:grid;place-items:center;font-size:3.2cqh}
+.call .dec{background:#FF3B30}.call .acc{background:#34C759;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,199,89,.6)}50%{box-shadow:0 0 0 2cqh rgba(52,199,89,0)}}
+.missed{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:1cqh;background:linear-gradient(#2b3440,#11151b);color:#fff;border-radius:4cqh}
+.missed b{font-size:3cqh;color:#FF453A}
+.missed span{font-size:1.8cqh;color:#c8ced6}
+
+/* roof scene */
+.job{width:86%;border-radius:3cqh;overflow:hidden;position:relative;aspect-ratio:4/3;max-height:40cqh;box-shadow:0 2cqh 5cqh rgba(0,0,0,.5);background:#222 center/cover no-repeat}
+.ring{position:absolute;right:4%;top:6%;background:#fff;color:#111;border-radius:2cqh;padding:1.2cqh 1.6cqh;font-size:1.8cqh;font-weight:800;display:flex;gap:1cqh;align-items:center;box-shadow:0 1cqh 3cqh rgba(0,0,0,.4);animation:shake .5s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.ring.gone{animation:none;opacity:.35}
+
+/* lead alert */
+.notif{width:88%;background:rgba(255,255,255,.96);color:#111;border-radius:2.6cqh;padding:1.8cqh 2cqh;box-shadow:0 2cqh 5cqh rgba(0,0,0,.5);opacity:0;transform:translateY(-3cqh);transition:opacity .5s,transform .5s}
+.notif.in{opacity:1;transform:none}
+.notif .h{display:flex;justify-content:space-between;font-size:1.5cqh;color:#666;font-weight:700;margin-bottom:.6cqh}
+.notif .t{font-weight:900;font-size:2.1cqh;font-family:var(--display)}
+.notif .d{font-size:1.8cqh;line-height:1.35;margin-top:.4cqh}
+
+/* pipeline */
+.pipe{width:92%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2cqh}
+.lane{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:1.6cqh;padding:1.2cqh;min-height:22cqh}
+.lane b{display:block;font-size:1.5cqh;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:1cqh}
+.card{background:#fff;color:#111;border-radius:1.2cqh;padding:1cqh 1.2cqh;font-size:1.5cqh;font-weight:700;border-left:.6cqh solid var(--blue);box-shadow:0 1cqh 2cqh rgba(0,0,0,.3)}
+.card small{display:block;font-weight:600;color:#666;font-size:1.3cqh;margin-top:.3cqh}
+.mover{position:absolute;transition:left .9s cubic-bezier(.6,.05,.3,1),top .9s;z-index:3}
+
+/* review */
+.gcard{width:86%;background:#fff;color:#202124;border-radius:2.4cqh;padding:2.2cqh;box-shadow:0 2cqh 5cqh rgba(0,0,0,.5)}
+.gcard .g{display:flex;align-items:center;gap:1cqh;font-weight:800;font-size:1.9cqh}
+.gcard .g i{font-style:normal;font-weight:900;font-size:2.4cqh;background:conic-gradient(#EA4335 0 25%,#FBBC05 0 50%,#34A853 0 75%,#4285F4 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars{color:#FBBC05;font-size:3.6cqh;letter-spacing:.4cqh;margin-top:1cqh}
+.stars span{opacity:.15;transition:opacity .25s}
+.stars span.on{opacity:1}
+.gcard p{font-size:1.85cqh;line-height:1.4;margin:1cqh 0 0;color:#3c4043;min-height:7cqh}
+
+/* end */
+.end{justify-content:center}
+.end img{width:62%;max-width:420px;height:auto}
+.checks{display:flex;flex-direction:column;gap:1.4cqh;width:84%}
+.checks div{display:flex;gap:1.4cqh;align-items:center;font-size:2.4cqh;font-weight:700;opacity:0;transform:translateX(-2cqh);transition:opacity .4s,transform .4s}
+.checks div.in{opacity:1;transform:none}
+.checks i{font-style:normal;flex:none;width:3.6cqh;height:3.6cqh;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:2cqh}
+.by{font-size:1.9cqh;color:var(--ink-2);text-align:center}
+.by b{color:var(--ink)}
+
+.ctrl{position:absolute;bottom:2.4cqh;left:0;right:0;display:flex;justify-content:center;z-index:30}
+.ctrl button{font:inherit;font-weight:800;font-size:1.9cqh;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:1cqh 2.6cqh;cursor:pointer}
+.ctrl button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.start{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;background:rgba(10,12,15,.88);color:#fff}
+.playbtn{display:flex;flex-direction:column;align-items:center;gap:3cqh;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:0;width:100%}
+.playbtn:focus-visible,.recbtn:focus-visible,.snd:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
+.recbtn{font:inherit;font-weight:800;font-size:1.9cqh;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:1.1cqh 2.8cqh;cursor:pointer}
+.recbtn:hover{background:rgba(255,255,255,.18)}
+.note{font-size:1.7cqh;color:var(--ink-2);text-align:center;max-width:80%;line-height:1.4;min-height:2.4cqh}
+.snd{position:absolute;right:4%;bottom:2.4cqh;z-index:31;width:5.4cqh;height:5.4cqh;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:2.4cqh;cursor:pointer;display:grid;place-items:center;padding:0}
+.stage.rec .ctrl,.stage.rec .snd{display:none}
+.start .play{width:13cqh;height:13cqh;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:5cqh;box-shadow:0 0 0 1.4cqh rgba(14,154,166,.3)}
+.start .t{font-family:var(--display);font-weight:900;font-size:3.8cqh;text-align:center;line-height:1.1;padding:0 8%}
+.start .s{font-size:2.1cqh;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="prog"><i id="bar"></i></div>
+  <div class="top"><div class="bm"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><polygon points="16,2 29,16 16,20 3,16" fill="#E8622C"/><polygon points="16,12 29,16 16,30 3,16" fill="#0E9AA6"/></svg><span>Wyman Media</span></div><span class="tag" id="clock">2:14 PM</span></div>
+
+  <!-- 1: on the job -->
+  <section class="scene" data-s="0">
+    <div class="cap">You're on a job site.<br><em>Your phone rings.</em></div>
+    <div class="job jobart"><div class="ji">🔨</div><div class="jl">On the job</div><div class="ring" id="ring">📞 (701) 555-0142</div></div>
+    <div class="sub" id="s1sub">Hands full. Can't answer.</div>
+  </section>
+
+  <!-- 2: missed -->
+  <section class="scene" data-s="1">
+    <div class="cap">Normally, that customer<br><span class="o">calls the next contractor.</span></div>
+    <div class="phone"><div class="scr dark">
+      <div class="sbar"><span>2:14</span><span>5G ▮▮▮</span></div>
+      <div class="call" id="incoming"><div><div class="num">(701) 555-0142</div><div class="lbl">Fargo, ND · calling…</div></div><div class="btns"><span class="dec">✕</span><span class="acc">✆</span></div></div>
+      <div class="missed" id="missed"><b>Missed Call</b><span>(701) 555-0142</span></div>
+    </div></div>
+  </section>
+
+  <!-- 3: instant text + AI conversation -->
+  <section class="scene" data-s="2">
+    <div class="cap" id="s3cap">Not anymore. <em>In under a minute…</em></div>
+    <div class="phone"><div class="scr">
+      <div class="sbar"><span>2:15</span><span>5G ▮▮▮</span></div>
+      <div class="chat-h">Your Business<small>Text message</small></div>
+      <div class="msgs" id="msgs"><div class="typing" id="typing"><i></i><i></i><i></i></div></div>
+    </div></div>
+  </section>
+
+  <!-- 4: lead alert -->
+  <section class="scene" data-s="3">
+    <div class="cap">Meanwhile, <em>the lead lands on your phone.</em></div>
+    <div class="notif" id="notif">
+      <div class="h"><span>💬 NEW LEAD ALERT</span><span>now</span></div>
+      <div class="t">New lead: covered deck</div>
+      <div class="d">16×20, West Fargo · wants a quote · free weekday evenings<br>📞 (701) 555-0142</div>
+    </div>
+    <div class="sub">The AI already got the details.<br>You just call back when you're off the roof.</div>
+  </section>
+
+  <!-- 5: pipeline -->
+  <section class="scene" data-s="4">
+    <div class="cap">Every job, <em>tracked for you.</em></div>
+    <div class="pipe" id="pipe">
+      <div class="lane"><b>New lead</b></div>
+      <div class="lane"><b>Quote sent</b></div>
+      <div class="lane"><b>Won</b></div>
+    </div>
+    <div class="card mover" id="mover">Covered deck<small>West Fargo · $18,400</small></div>
+    <div class="sub" id="pipesub">Nothing slips through the cracks.</div>
+  </section>
+
+  <!-- 6: review -->
+  <section class="scene" data-s="5">
+    <div class="cap">Job done? <em>The review asks itself.</em></div>
+    <div class="phone" style="max-height:30cqh;aspect-ratio:auto;height:30cqh"><div class="scr">
+      <div class="chat-h" style="padding-top:1.4cqh">Your Business</div>
+      <div class="msgs"><div class="b us in"><span class="who">Your Business</span>Thanks for choosing us! Would you leave us a quick Google review? It helps a ton.</div></div>
+    </div></div>
+    <div class="gcard"><div class="g"><i>G</i> Google review <span style="margin-left:auto;font-size:1.3cqh;font-weight:700;color:#80868b;letter-spacing:.06em;text-transform:uppercase">Example</span></div><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p id="rtext"></p></div>
+  </section>
+
+  <!-- 7: end -->
+  <section class="scene end" data-s="6">
+    <div class="bm big"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><polygon points="16,2 29,16 16,20 3,16" fill="#E8622C"/><polygon points="16,12 29,16 16,30 3,16" fill="#0E9AA6"/></svg><span>Wyman Media</span></div>
+    <div class="cap">All automatic.<br><em>You just do the work.</em></div>
+    <div class="checks" id="checks">
+      <div><i>✓</i>Missed calls get a text back</div>
+      <div><i>✓</i>AI gets the job details</div>
+      <div><i>✓</i>Leads go straight to your phone</div>
+      <div><i>✓</i>Google reviews on autopilot</div>
+    </div>
+    <div class="by">Set up and run by <b>Trey Wyman</b><br>Want this for your business? <b>Send me a message.</b></div>
+  </section>
+
+  <div class="ctrl"><button id="again" hidden>↻ Watch again</button></div>
+  <button class="snd" id="snd" aria-label="Mute sound" title="Sound on/off">🔊</button>
+  <div class="start" id="start">
+    <button class="playbtn" id="playBtn" aria-label="Play the demo"><span class="play">▶</span><span class="t">What happens when you miss a call?</span><span class="s">A 40-second demo by Wyman Media · 🔊 sound on</span></button>
+    <button class="recbtn" id="recBtn" hidden>🎥 Save as a video (with sound)</button>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const scenes = [...document.querySelectorAll(".scene")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [], t0 = 0, raf = 0;
+  const TOTAL = 40000;
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const show = i => scenes.forEach((s, k) => s.classList.toggle("on", k === i));
+
+  // ---- Sound effects: all synthesized with Web Audio (no audio files). Starts only after a click. ----
+  const SFX = (() => {
+    let ctx = null, out = null, recDest = null, muted = false, noiseBuf = null;
+    const ok = () => ctx && ctx.state === "running" && !muted;
+    function init(){
+      if (ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = new AC();
+      out = ctx.createGain(); out.gain.value = .85;
+      const comp = ctx.createDynamicsCompressor(); out.connect(comp); comp.connect(ctx.destination);
+      // light echo for space
+      const d = ctx.createDelay(); d.delayTime.value = .16; const fb = ctx.createGain(); fb.gain.value = .22; const wet = ctx.createGain(); wet.gain.value = .14;
+      out.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(comp);
+      out._comp = comp;
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    }
+    const resume = () => ctx && ctx.state !== "running" ? ctx.resume() : Promise.resolve();
+    function stream(){ init(); if (!recDest) { recDest = ctx.createMediaStreamDestination(); out._comp.connect(recDest); } return recDest.stream; }
+    function tone(f, { t = 0, dur = .2, vol = .2, type = "sine", f2 = null, a = .006 } = {}){
+      const s = ctx.currentTime + t, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, s + dur);
+      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(vol, s + a); g.gain.exponentialRampToValueAtTime(.0001, s + dur);
+      o.connect(g); g.connect(out); o.start(s); o.stop(s + dur + .05);
+    }
+    function noise({ t = 0, dur = .3, vol = .15, type = "bandpass", f = 1200, f2 = null, q = 1, a = .01 } = {}){
+      const s = ctx.currentTime + t, src = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = noiseBuf; fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f, s); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, s + dur);
+      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(vol, s + a); g.gain.exponentialRampToValueAtTime(.0001, s + dur);
+      src.connect(fl); fl.connect(g); g.connect(out); src.start(s, Math.random()); src.stop(s + dur + .05);
+    }
+    function buzz(t, dur){ // phone vibrating
+      const s = ctx.currentTime + t, o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
+      o.type = "square"; o.frequency.value = 165; fl.type = "lowpass"; fl.frequency.value = 600;
+      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.07, s + .03); g.gain.setValueAtTime(.07, s + dur - .04); g.gain.linearRampToValueAtTime(0, s + dur);
+      o.connect(fl); fl.connect(g); g.connect(out); o.start(s); o.stop(s + dur + .05);
+    }
+    const N = { C5:523.25, E5:659.25, G5:783.99, A5:880, B5:987.77, C6:1046.5, D6:1174.66, E6:1318.5, G6:1567.98, A6:1760, C7:2093 };
+    const S = {
+      ambience(){ noise({ dur: 4.2, vol: .05, type: "lowpass", f: 500, a: .6 }); },
+      ring(){ // buzz + a bright ringtone phrase
+        buzz(0, .5);
+        [N.E6, N.G6, N.B5 * 2, N.G6, N.E6, N.G6].forEach((f, i) => tone(f, { t: i * .11, dur: .22, vol: .11, type: "triangle" }));
+      },
+      missed(){ tone(N.E5, { dur: .28, vol: .16, type: "triangle" }); tone(N.C5 * .75, { t: .2, dur: .5, vol: .16, type: "triangle" }); },
+      whoosh(){ noise({ dur: .45, vol: .12, f: 350, f2: 2600, q: .8, a: .15 }); },
+      received(){ tone(N.C6, { dur: .16, vol: .13 }); tone(N.G6, { t: .09, dur: .3, vol: .12 }); },
+      sent(){ noise({ dur: .18, vol: .08, f: 1500, f2: 5000, q: 1.2, a: .03 }); tone(880, { t: .04, dur: .1, vol: .08, f2: 1400 }); },
+      notify(){ buzz(0, .25); [N.E6, N.A6, N.C7].forEach((f, i) => tone(f, { t: .08 + i * .1, dur: .5, vol: .11, type: "triangle" })); },
+      slide(){ noise({ dur: .3, vol: .07, f: 800, f2: 2200, q: 1, a: .08 }); tone(1200, { t: .28, dur: .06, vol: .07, type: "square" }); },
+      won(){ // cha-ching
+        noise({ dur: .08, vol: .12, type: "highpass", f: 4000 });
+        [N.C6, N.E6, N.G6, N.C7].forEach((f, i) => tone(f, { t: .12 + i * .07, dur: .6, vol: .1, type: "triangle" }));
+        tone(N.C7 * 1.5, { t: .42, dur: .9, vol: .05 });
+      },
+      star(i){ tone([N.G5, N.A5, N.C6, N.D6, N.E6][i], { dur: .35, vol: .1, type: "triangle" }); },
+      key(){ noise({ dur: .03, vol: .05, type: "highpass", f: 3000, a: .002 }); },
+      check(i){ tone([N.C6, N.E6, N.G6, N.C7][i], { dur: .18, vol: .09, type: "square" }); },
+      finale(){ [261.63, 329.63, 392, 493.88, 587.33].forEach(f => tone(f, { dur: 3.2, vol: .07, type: "triangle", a: .5 })); },
+    };
+    const api = { init, resume, stream, get muted(){ return muted; }, set muted(v){ muted = v; } };
+    Object.keys(S).forEach(k => api[k] = (...a) => { if (ok()) S[k](...a); });
+    return api;
+  })();
+
+  const convo = [
+    ["us", "Sorry we missed your call! We're probably out on a job site. What can we help you with?"],
+    ["them", "Hey! Looking to get a covered deck built this spring."],
+    ["us", "Love it! About how big are you thinking, and what town are you in?"],
+    ["them", "Around 16x20. West Fargo."],
+    ["us", "Perfect. When's a good time for us to come take a look and give you a free quote?"],
+    ["them", "Weekday evenings work best 👍"],
+    ["us", "Got it! We'll reach out today to set it up."],
+  ];
+
+  function reset(){
+    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+    $("ring").classList.remove("gone"); $("s1sub").textContent = "Hands full. Can't answer.";
+    $("incoming").style.display = ""; $("missed").style.display = "none";
+    $("msgs").querySelectorAll(".b").forEach(b => b.remove()); $("typing").classList.remove("on");
+    $("s3cap").innerHTML = "Not anymore. <em>In under a minute…</em>";
+    $("notif").classList.remove("in");
+    $("stars").querySelectorAll("span").forEach(s => s.classList.remove("on")); $("rtext").textContent = "";
+    $("checks").querySelectorAll("div").forEach(d => d.classList.remove("in"));
+    $("again").hidden = true; $("clock").textContent = "2:14 PM";
+  }
+
+  function placeMover(lane){
+    const stage = $("stage").getBoundingClientRect();
+    const l = $("pipe").children[lane].getBoundingClientRect();
+    const m = $("mover");
+    m.style.width = (l.width - 16) + "px";
+    m.style.left = (l.left - stage.left + 8) + "px";
+    m.style.top = (l.top - stage.top + l.height * 0.32) + "px";
+  }
+
+  function addBubble(cls, text){
+    const b = document.createElement("div"); b.className = "b " + cls;
+    if (cls === "us") { const w = document.createElement("span"); w.className = "who"; w.textContent = "Your Business · auto reply"; b.appendChild(w); }
+    b.appendChild(document.createTextNode(text));
+    $("msgs").insertBefore(b, $("typing"));
+    requestAnimationFrame(() => b.classList.add("in"));
+    const msgs = $("msgs"); while (msgs.scrollHeight > msgs.clientHeight + 2 && msgs.querySelectorAll(".b").length > 3) msgs.querySelector(".b").remove();
+  }
+
+  function play(){
+    reset();
+    t0 = performance.now();
+    const tick = () => { const p = Math.min(1, (performance.now() - t0) / TOTAL); $("bar").style.width = (p * 100) + "%"; if (p < 1) raf = requestAnimationFrame(tick); };
+    tick();
+
+    // 0–4s on the job
+    show(0); SFX.ambience();
+    at(250, SFX.ring); at(1450, SFX.ring);
+    at(2600, () => { $("ring").classList.add("gone"); $("s1sub").textContent = "Missed it."; });
+    // 4–8s missed call
+    at(4200, () => { show(1); SFX.whoosh(); });
+    at(4500, SFX.ring);
+    at(6000, () => { $("incoming").style.display = "none"; $("missed").style.display = "flex"; SFX.missed(); });
+    // 8.5–22s conversation
+    at(8600, () => { show(2); $("clock").textContent = "2:15 PM"; SFX.whoosh(); });
+    let t = 9600;
+    convo.forEach(([cls, text], i) => {
+      if (cls === "us") { at(t, () => $("typing").classList.add("on")); t += 700; at(t, () => { $("typing").classList.remove("on"); addBubble(cls, text); SFX.received(); }); }
+      else { at(t, () => { addBubble(cls, text); SFX.sent(); }); }
+      if (i === 1) at(t, () => { $("s3cap").innerHTML = "The <em>AI assistant</em> takes it from there."; });
+      t += 1550;
+    });
+    // ~22.5s lead alert
+    at(22600, () => { show(3); $("clock").textContent = "2:17 PM"; SFX.whoosh(); });
+    at(23300, () => { $("notif").classList.add("in"); SFX.notify(); });
+    // 27s pipeline
+    at(27200, () => { show(4); $("clock").textContent = "Next week"; $("pipesub").textContent = "Nothing slips through the cracks."; SFX.whoosh(); });
+    at(27400, () => placeMover(0));
+    at(28700, () => { placeMover(1); SFX.slide(); });
+    at(29900, () => { placeMover(2); $("pipesub").textContent = "Job won. 💪"; SFX.won(); });
+    // 31s review
+    at(31200, () => { show(5); $("clock").textContent = "Next day"; SFX.whoosh(); });
+    at(31700, SFX.received);
+    [0,1,2,3,4].forEach(i => at(32200 + i * 220, () => { $("stars").children[i].classList.add("on"); SFX.star(i); }));
+    const review = "They did an amazing job on our deck. On time, clean, and great communication. Highly recommend!";
+    for (let i = 1; i <= review.length; i++) at(33400 + i * 18, () => { $("rtext").textContent = review.slice(0, i); if (i % 3 === 0) SFX.key(); });
+    // 36.4s end
+    at(36400, () => { show(6); $("clock").textContent = "Every day"; SFX.whoosh(); SFX.finale(); });
+    [0,1,2,3].forEach(i => at(37000 + i * 350, () => { $("checks").children[i].classList.add("in"); SFX.check(i); }));
+    at(TOTAL, () => { $("again").hidden = false; });
+  }
+
+  function staticEnd(){ reset(); show(6); $("checks").querySelectorAll("div").forEach(d => d.classList.add("in")); $("bar").style.width = "100%"; $("again").hidden = false; }
+
+  const startSound = async () => { SFX.init(); try { await SFX.resume(); } catch (e) {} };
+  $("playBtn").onclick = async () => { await startSound(); $("start").hidden = true; reduce ? staticEnd() : play(); };
+  $("again").onclick = async () => { await startSound(); reduce ? staticEnd() : play(); };
+  $("snd").onclick = () => { SFX.muted = !SFX.muted; $("snd").textContent = SFX.muted ? "🔇" : "🔊"; $("snd").setAttribute("aria-label", SFX.muted ? "Turn sound on" : "Mute sound"); };
+
+  // ---- Save as a video: records this tab (cropped to the demo) plus the sound, then downloads the file. Chrome / Arc. ----
+  const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.MediaRecorder);
+  if (canRecord) $("recBtn").hidden = false;
+  const note = msg => { $("note").textContent = msg; };
+  $("recBtn").onclick = async () => {
+    await startSound(); SFX.muted = false; $("snd").textContent = "🔊";
+    note("Pick “This tab” and click Share…");
+    let disp;
+    try {
+      disp = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include", surfaceSwitching: "exclude" });
+    } catch (e) { note("Recording cancelled. Click the button again to retry."); return; }
+    const [vt] = disp.getVideoTracks();
+    try { if (window.CropTarget && vt.cropTo) await vt.cropTo(await CropTarget.fromElement($("stage"))); } catch (e) {}
+    const stream = new MediaStream([vt, ...SFX.stream().getAudioTracks()]);
+    const types = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"];
+    const mime = types.find(m => MediaRecorder.isTypeSupported(m)) || "";
+    const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8000000 } : undefined);
+    const chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      disp.getTracks().forEach(tr => tr.stop());
+      $("stage").classList.remove("rec");
+      const blob = new Blob(chunks, { type: rec.mimeType || mime || "video/webm" });
+      const ext = /mp4/.test(blob.type) ? "mp4" : "webm";
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Wyman-Media-AI-demo." + ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      $("start").hidden = false; note("Saved! Check your Downloads folder for Wyman-Media-AI-demo." + ext);
+    };
+    vt.addEventListener("ended", () => { if (rec.state !== "inactive") rec.stop(); });
+    $("stage").classList.add("rec"); $("start").hidden = true;
+    await new Promise(r => setTimeout(r, 1200)); // let the "sharing this tab" bar settle
+    rec.start(250); play();
+    setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, TOTAL + 1500);
+  };
+  addEventListener("resize", () => { if (scenes[4].classList.contains("on")) placeMover(2); });
+  // resting frame behind the play button
+  show(6); $("checks").querySelectorAll("div").forEach(d => d.classList.add("in"));
+  if (/[?&]autoplay/.test(location.search)) { $("start").hidden = true; play(); }
+})();
+</script>
+</body>
+</html>

@@ -26,6 +26,14 @@ export interface IPackagePricing {
     name: string;
     monthly: number;
     features: string[];
+    addOns?: string[];
+}
+
+export interface IService {
+    title: string;
+    description: string;
+    why: string;
+    icon: JSX.Element;
 }
 
 export interface ILegalSection {

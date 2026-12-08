@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Build Right Inc. | Fargo–Moorhead Construction</title>
+<meta name="description" content="Build Right Inc. builds decks, additions, remodels and commercial spaces across the Fargo–Moorhead area. Free estimates. Call 218-207-8099.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700;900&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: Build Right's existing look (blue headings + buttons, white and light-gray sections, charcoal dark bands, a touch of orange), rebuilt cleaner. Full-bleed photo hero with a quote card, then services, real project photos, process, values, partners, contact. Single deliberate light look. */
+:root{
+  --navy:#232121; --navy-2:#2E2C2C; --navy-3:#3B3838;          /* charcoal, from his site (#282626) */
+  --steel:#8C939C; --steel-soft:#E3E6EA;
+  --cedar:#0D528B; --cedar-dark:#0A416F; --cedar-soft:#E7EFF7;  /* his brand blue */
+  --orange:#FD5521;                                              /* his accent orange, used sparingly */
+  --paper:#F7F7F7; --panel:#FFFFFF; --ink:#1B1B1B; --ink-2:#4F5359; --line:#E4E4E4;
+  --on-dark:#F2F2F2; --on-dark-2:#B9BDC3;
+  --display:"Roboto",Arial,Helvetica,sans-serif;
+  --body:"Nunito Sans",Avenir,"Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Nunito Sans",Avenir,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cedar);outline-offset:3px}
+.g{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance;color:inherit}
+h2{font-size:clamp(32px,4.4vw,48px);color:var(--cedar)}
+.projects h2,.pitch h2,.cta h2{color:#fff}
+.lead{font-size:19px;color:var(--ink-2);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--body);font-weight:800;font-size:17px;letter-spacing:.01em;text-decoration:none;padding:13px 24px;border-radius:3px;border:2px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn-cedar{background:var(--cedar);color:#fff}
+.btn-cedar:hover{background:var(--cedar-dark)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-3)}
+.ico{width:18px;height:18px;flex:none}
+
+/* preview ribbon */
+.ribbon{background:var(--cedar-soft);border-bottom:1px solid #CFDCEA;font-size:14px;padding-block:8px}
+.ribbon .wrap{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.ribbon b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cedar-dark)}
+.ribbon a{font-weight:700;color:var(--cedar-dark)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:var(--navy);color:var(--on-dark);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.trust div:last-child b{color:var(--orange)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:10px}
+.logo img{height:84px;width:auto;margin-block:-10px}
+nav.links{display:flex;gap:28px;font-family:var(--body);font-weight:700;font-size:16px}
+nav.links a{text-decoration:none;color:var(--on-dark-2)}
+nav.links a:hover{color:#fff}
+.top-cta{display:flex;align-items:center;gap:14px}
+.top-phone{font-family:var(--mono);font-weight:600;font-size:15px;text-decoration:none;color:#fff;display:flex;align-items:center;gap:8px}
+.top .btn{padding:10px 18px;font-size:17px}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy)}
+.hero-img{position:absolute;inset:0;background:url(/buildright/img/deck.jpg) center 35%/cover no-repeat}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,22,38,.92) 0%,rgba(14,22,38,.72) 46%,rgba(14,22,38,.25) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-block:76px 84px}
+.hero h1{font-size:clamp(44px,6.4vw,78px);line-height:1;font-weight:900}
+.hero h1 span{color:#7FB6E8}
+.vet{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 16px 7px 8px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.vet i{font-style:normal;background:var(--orange);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.hero p.sub{font-size:20px;color:var(--on-dark);max-width:34ch;margin:20px 0 28px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
+.trust div{display:flex;flex-direction:column}
+.trust b{font-family:var(--display);font-size:38px;font-weight:900;line-height:1}
+.trust span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);margin-top:6px}
+
+/* quote card */
+.quote{background:var(--panel);color:var(--ink);border-radius:8px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.35);border-top:5px solid var(--cedar)}
+.quote h3{font-size:30px}
+.quote p.q-sub{margin:6px 0 16px;color:var(--ink-2);font-size:15px}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+.f label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:5px;background:#FBFAF8;color:var(--ink);width:100%;min-width:0}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--cedar);outline:none;background:#fff}
+.f textarea{min-height:72px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.consent{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--ink-2);line-height:1.4;margin:6px 0}
+.consent input{margin-top:2px;flex:none;width:16px;height:16px}
+.quote .btn{width:100%;margin-top:8px}
+.q-done{display:none;text-align:center;padding:20px 6px}
+.q-done.show{display:block}
+.q-done .check{width:54px;height:54px;border-radius:50%;background:var(--cedar-soft);color:var(--cedar);display:grid;place-items:center;margin:0 auto 12px;font-size:28px}
+.q-done p{color:var(--ink-2);font-size:15px}
+.q-done .demo{margin-top:14px;padding:12px;border:1px dashed var(--cedar);border-radius:6px;background:var(--cedar-soft);font-size:14px;text-align:left}
+
+/* sections */
+section.block{padding-block:92px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head .lead{margin:12px 0 0}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.svc-card .ph{aspect-ratio:4/3;background:var(--steel-soft) center/cover no-repeat;max-width:100%}
+.svc-card .bd{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc-card h3{font-size:28px}
+.svc-card p{margin:0;color:var(--ink-2);font-size:16px}
+.svc-card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.svc-card.wide{grid-column:span 2;flex-direction:row}
+.svc-card.wide .ph{aspect-ratio:auto;flex:1.1;min-height:280px}
+.svc-card.wide .bd{flex:1;justify-content:center;padding:30px}
+.svc-card.dark{background:var(--navy);color:var(--on-dark);border-color:var(--navy)}
+.svc-card.dark p{color:var(--on-dark-2)}
+.svc-card.dark .tag{color:#FF8A5E}
+.svc-card.dark h3{color:#fff}
+.svc-card h3{color:var(--cedar)}
+.svc-card ul{margin:4px 0 0;padding-left:18px;color:var(--on-dark-2);font-size:15px}
+
+/* projects */
+.projects{background:var(--navy);color:var(--on-dark)}
+.projects .lead{color:var(--on-dark-2)}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px}
+.tile{position:relative;border-radius:6px;overflow:hidden;cursor:zoom-in;background:var(--navy-2);border:0;padding:0;color:#fff;text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.04)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(15,15,15,.85));font-family:var(--display);font-weight:700;font-size:18px}
+.tile.t-big{grid-column:span 2;grid-row:span 2}
+.tile.t-tall{grid-row:span 2}
+.lightbox{position:fixed;inset:0;background:rgba(8,12,22,.94);z-index:60;display:none;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.lightbox.open{display:flex}
+.lightbox figure{margin:0;max-width:min(1200px,100%);display:flex;flex-direction:column;gap:10px;align-items:center}
+.lightbox img{max-height:80vh;width:auto;border-radius:4px}
+.lightbox figcaption{color:#fff;font-family:var(--display);font-size:22px;font-weight:700}
+.lb-btn{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer}
+.lb-close{top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
+.lb-prev{left:max(12px,env(safe-area-inset-left,0px));top:50%}
+.lb-next{right:max(12px,env(safe-area-inset-right,0px));top:50%}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--navy)}
+.step{padding:26px 22px 8px 0;border-right:1px solid var(--line)}
+.step+.step{padding-left:22px}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--mono);font-weight:600;color:var(--cedar);font-size:13px;letter-spacing:.1em}
+.step h3{font-size:26px;margin:8px 0}
+.step p{margin:0;color:var(--ink-2);font-size:16px}
+
+/* values */
+.values{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.values .photo{border-radius:8px;overflow:hidden;aspect-ratio:4/5;max-width:100%;background:url(/buildright/img/addition.jpg) center/cover}
+.vlist{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-top:28px}
+.vlist div{border-left:3px solid var(--cedar);padding-left:14px}
+.vlist b{font-family:var(--display);font-size:20px;font-weight:700;display:block;color:var(--cedar)}
+.vlist span{font-size:15px;color:var(--ink-2)}
+blockquote{margin:28px 0 0;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:18px;color:var(--ink-2)}
+blockquote cite{display:block;margin-top:8px;font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+
+/* partners */
+.partners{background:var(--panel);border-block:1px solid var(--line);padding-block:54px}
+.partners .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:36px;align-items:center}
+.plist{display:flex;flex-wrap:wrap;gap:10px}
+.plist span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px;color:var(--ink-2);background:var(--paper)}
+
+/* reviews CTA */
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rv{background:var(--panel);border:1px dashed var(--steel);border-radius:8px;padding:24px;color:var(--ink-2)}
+.rv .stars{color:var(--cedar);font-size:20px;letter-spacing:3px}
+.rv b{display:block;color:var(--ink);margin:10px 0 4px}
+
+/* contact band */
+.cta{background:var(--cedar);color:#fff}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:52px}
+.cta h2{font-size:clamp(34px,5vw,56px)}
+.cta .btn-navy{font-size:20px}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ci{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
+.ci .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cedar)}
+.ci .v{font-size:20px;font-weight:700;margin-top:6px;word-break:break-word}
+.ci .v a{text-decoration:none}
+.ci p{margin:6px 0 0;color:var(--ink-2);font-size:15px}
+
+footer.foot{background:var(--navy);color:var(--on-dark-2);font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;padding-block:34px}
+.foot img{height:76px;width:auto}
+
+/* pitch section for Jason */
+.pitch{background:#181717;color:var(--on-dark);padding-block:90px;border-top:6px solid var(--cedar)}
+.pitch .eyebrow,.projects .eyebrow,.eng .k{color:#FF8A5E}
+.pitch .lead{color:var(--on-dark-2)}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:36px}
+.col{border-radius:8px;padding:24px;border:1px solid rgba(255,255,255,.12)}
+.col.old{background:rgba(255,255,255,.03)}
+.col.new{background:rgba(13,82,139,.22);border-color:rgba(91,160,224,.55)}
+.col h3{font-size:24px;margin-bottom:14px}
+.col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.col li{display:flex;gap:10px;font-size:16px;line-height:1.4}
+.col.old li::before{content:"✕";color:#E07A6A;font-weight:700;flex:none}
+.col.new li::before{content:"✓";color:#7FB6E8;font-weight:800;flex:none}
+.engine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.eng{background:var(--navy-2);border-radius:8px;padding:22px;border:1px solid rgba(255,255,255,.08)}
+.eng .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cedar)}
+.eng h3{font-size:24px;margin:8px 0}
+.eng p{margin:0;color:var(--on-dark-2);font-size:15px}
+.phone-demo{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:center}
+.phone{background:#000;border-radius:38px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.5);max-width:320px;width:100%;justify-self:center}
+.screen{background:#F2F2F7;border-radius:28px;padding:22px 14px 18px;min-height:430px;display:flex;flex-direction:column;gap:10px;color:#111;font-size:14px}
+.screen .who{text-align:center;font-weight:700;font-size:13px;color:#555;margin-bottom:6px}
+.bub{max-width:82%;padding:9px 13px;border-radius:18px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.bub.in{opacity:1;transform:none}
+.bub.sys{align-self:center;background:none;color:#888;font-size:12px;padding:2px}
+.bub.them{align-self:flex-start;background:#E5E5EA}
+.bub.us{align-self:flex-end;background:#0A84FF;color:#fff}
+.bub.alert{align-self:stretch;max-width:100%;background:#fff;border:1px solid #ddd;border-radius:12px;font-size:13px}
+.bub.alert b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--cedar)}
+.pitch-cta{margin-top:50px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pitch-cta p{margin:0;color:var(--on-dark-2)}
+
+/* mobile action bar */
+.mbar{display:none}
+
+@media (max-width:980px){
+  nav.links{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-block:56px 60px}
+  .svc{grid-template-columns:1fr 1fr}
+  .svc-card.wide{grid-column:span 2}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}
+  .steps{grid-template-columns:1fr 1fr;border-top:0}
+  .step,.step+.step{padding:20px 0;border-right:0;border-top:3px solid var(--navy)}
+  .steps{column-gap:22px}
+  .values{grid-template-columns:1fr;gap:32px}
+  .values .photo{aspect-ratio:16/10}
+  .partners .wrap{grid-template-columns:1fr}
+  .reviews,.contact{grid-template-columns:1fr}
+  .engine{grid-template-columns:1fr 1fr}
+  .phone-demo{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .top-phone span,.top .btn{display:none}
+  .logo img{height:64px;margin-block:-8px}
+  .svc{grid-template-columns:1fr}
+  .svc-card.wide{grid-column:auto;flex-direction:column}
+  .svc-card.wide .ph{min-height:220px}
+  .gallery{grid-auto-rows:160px}
+  .tile.t-big{grid-column:span 2;grid-row:span 1}
+  .tile.t-tall{grid-row:span 1}
+  .row2,.compare,.engine,.vlist{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  section.block{padding-block:64px}
+  .trust{gap:18px}
+  .trust b{font-size:30px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));gap:8px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+  .mbar .btn{padding:12px 10px;font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon g"><div class="wrap"><b>Preview</b><span>A redesign of buildrightinc.com, built for Jason Srnsky by Wyman Media.</span></div></div>
+
+<header class="top g">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Build Right Inc. home"><img src="/buildright/img/logo.png" alt="Build Right Inc." width="700" height="350"></a>
+    <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div class="top-cta">
+      <a class="top-phone" href="tel:+12182078099"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span>218-207-8099</span></a>
+      <a class="btn btn-cedar" href="#estimate">Free Estimate</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero g">
+  <div class="hero-img" role="img" aria-label="Covered cedar deck with composite railing built by Build Right Inc."></div>
+  <div class="wrap">
+    <div>
+      <div class="vet"><i>★</i>Veteran owned &amp; operated</div>
+      <h1 style="margin-top:18px">Built right.<br><span>Built to last.</span></h1>
+      <p class="sub">Quality construction for residential and commercial spaces across the Fargo–Moorhead area. Decks, additions, remodels and commercial build-outs, from first sketch to final walkthrough.</p>
+      <div class="actions">
+        <a class="btn btn-cedar" href="#estimate">Get a Free Estimate</a>
+        <a class="btn btn-ghost" href="tel:+12182078099">Call 218-207-8099</a>
+      </div>
+      <div class="trust">
+        <div><b>1,000+</b><span>Projects completed</span></div>
+        <div><b>80</b><span>Business partners</span></div>
+        <div><b>2017</b><span>Established</span></div>
+        <div><b>★</b><span>Veteran owned</span></div>
+      </div>
+    </div>
+
+    <form class="quote" id="estimate" novalidate>
+      <div id="qForm">
+        <h3>Free Estimate</h3>
+        <p class="q-sub">Tell us about your project. We'll get back to you fast.</p>
+        <div class="row2">
+          <div class="f"><label for="q_name">Name</label><input id="q_name" autocomplete="name" required></div>
+          <div class="f"><label for="q_phone">Phone</label><input id="q_phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="q_type">Project</label><select id="q_type"><option>Deck / outdoor living</option><option>Home addition</option><option>Kitchen or bath remodel</option><option>Basement / man cave / gym</option><option>Siding / exterior</option><option>Commercial build-out</option><option>Something else</option></select></div>
+          <div class="f"><label for="q_town">Town</label><input id="q_town" placeholder="Fargo, West Fargo…"></div>
+        </div>
+        <div class="f"><label for="q_msg">Details</label><textarea id="q_msg" placeholder="Size, timeline, anything we should know"></textarea></div>
+        <label class="consent"><input type="checkbox" id="q_c1"> Text me about my estimate and project updates from Build Right Inc. Msg frequency varies; msg &amp; data rates may apply. Reply STOP to opt out.</label>
+        <button class="btn btn-cedar" type="submit">Request My Estimate</button>
+      </div>
+      <div class="q-done" id="qDone" role="status" aria-live="polite">
+        <div class="check">✓</div>
+        <h3>Got it!</h3>
+        <p>Thanks, <span id="qWho">neighbor</span>. Jason's team will reach out shortly.</p>
+        
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="block g" id="services">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">What we build</div><h2 style="margin-top:10px">Let us handle<br>the dirty work.</h2></div><p class="lead">One crew from the first conversation to the final nail, for homeowners and businesses across Fargo, West Fargo and Moorhead.</p></div>
+    <div class="svc">
+      <article class="svc-card wide">
+        <div class="ph" style="background-image:url(/buildright/img/kitchen.jpg)" role="img" aria-label="Kitchen remodel with quartz counters and two-tone cabinets"></div>
+        <div class="bd"><span class="tag">Residential</span><h3>Residential Construction</h3><p>From custom homes to stunning renovations: kitchens, bathrooms, additions and siding, built to look great and hold up to North Dakota winters.</p></div>
+      </article>
+      <article class="svc-card dark">
+        <div class="bd"><span class="tag">Commercial</span><h3>Commercial Construction</h3><p>Office buildings, retail spaces, healthcare facilities and industrial complexes. We work hand in hand with owners, architects and subcontractors.</p>
+          <ul><li>Tenant build-outs &amp; remodels</li><li>Retail &amp; restaurant spaces</li><li>Coordinated with your architect</li></ul></div>
+      </article>
+      <article class="svc-card">
+        <div class="ph" style="background-image:url(/buildright/img/fence.jpg)" role="img" aria-label="Custom deck with privacy fence"></div>
+        <div class="bd"><span class="tag">Outdoor living</span><h3>Decks, Porches &amp; Pergolas</h3><p>Custom outdoor spaces you'll actually use, from cedar-covered decks to privacy fences.</p></div>
+      </article>
+      <article class="svc-card">
+        <div class="ph" style="background-image:url(/buildright/img/gym.jpg)" role="img" aria-label="Detached home gym"></div>
+        <div class="bd"><span class="tag">Special projects</span><h3>Sheds, Man Caves &amp; More</h3><p>Detached gyms, bars, storage lofts, hot tub decks. If you can picture it, we can build it.</p></div>
+      </article>
+      <article class="svc-card">
+        <div class="ph" style="background-image:url(/buildright/img/loft.jpg)" role="img" aria-label="Storage loft build"></div>
+        <div class="bd"><span class="tag">Planning</span><h3>Pre-Construction</h3><p>Budgets, layouts, materials and scheduling sorted before a single board is cut, so there are no surprises later.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block g projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Recent work</div><h2 style="margin-top:10px;color:#fff">We build projects<br>that last.</h2></div><p class="lead">Real projects by the Build Right crew. Tap any photo to see it big.</p></div>
+    <div class="gallery" id="gallery">
+      <button class="tile t-big" data-i="0"><img src="/buildright/img/deck.jpg" alt="Custom covered deck" loading="lazy"><span>Custom Deck</span></button>
+      <button class="tile t-tall" data-i="1"><img src="/buildright/img/addition.jpg" alt="House addition" loading="lazy"><span>House Addition</span></button>
+      <button class="tile" data-i="2"><img src="/buildright/img/kitchen.jpg" alt="Kitchen remodel" loading="lazy"><span>Kitchen Remodel</span></button>
+      <button class="tile" data-i="3"><img src="/buildright/img/bath.jpg" alt="Bathroom remodel" loading="lazy"><span>Bathroom Remodel</span></button>
+      <button class="tile" data-i="4"><img src="/buildright/img/bar.jpg" alt="Bar addition" loading="lazy"><span>Bar Addition</span></button>
+      <button class="tile t-tall" data-i="5"><img src="/buildright/img/siding.jpg" alt="Exterior siding" loading="lazy"><span>Exterior Siding</span></button>
+      <button class="tile" data-i="6"><img src="/buildright/img/fence.jpg" alt="Custom deck with privacy fence" loading="lazy"><span>Deck + Privacy Fence</span></button>
+      <button class="tile" data-i="7"><img src="/buildright/img/gym.jpg" alt="Detached home gym" loading="lazy"><span>Detached Home Gym</span></button>
+      <button class="tile" data-i="8"><img src="/buildright/img/loft.jpg" alt="Storage loft" loading="lazy"><span>Storage Loft</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="block g">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">How it works</div><h2 style="margin-top:10px">From first call<br>to final walkthrough.</h2></div><p class="lead">Every project is unique. The way we run them isn't: clear, on schedule and on budget.</p></div>
+    <div class="steps">
+      <div class="step"><span class="n">STEP 01</span><h3>Free Estimate</h3><p>Tell us what you're picturing. We come out, measure, and talk through options.</p></div>
+      <div class="step"><span class="n">STEP 02</span><h3>Plan &amp; Price</h3><p>Pre-construction planning: design, materials, timeline and a clear price.</p></div>
+      <div class="step"><span class="n">STEP 03</span><h3>Build</h3><p>Our seasoned crew and trusted partners get to work. You always know where things stand.</p></div>
+      <div class="step"><span class="n">STEP 04</span><h3>Walkthrough</h3><p>We walk it with you and make sure every detail is right before we call it done.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block g" id="about" style="padding-top:0">
+  <div class="wrap values">
+    <div class="photo" role="img" aria-label="Three-season room addition by Build Right Inc."></div>
+    <div>
+      <div class="eyebrow">About Build Right</div>
+      <h2 style="margin-top:10px">We build<br>for people.</h2>
+      <p class="lead" style="margin-top:16px">Build Right Inc. is veteran owned and operated. Since 2017, our mission has been to transform visions into reality through exceptional craftsmanship, innovative solutions, and an unwavering commitment to quality.</p>
+      <div class="vlist">
+        <div><b>Integrity</b><span>Uncompromising, on every job</span></div>
+        <div><b>Family</b><span>We treat your home like ours</span></div>
+        <div><b>Accountability</b><span>We own every detail</span></div>
+        <div><b>Unified Team</b><span>One crew, one standard</span></div>
+        <div><b>Determination</b><span>We finish what we start</span></div>
+        <div><b>Loyalty</b><span>Partners for the long haul</span></div>
+      </div>
+      <blockquote>“Every project is unique. We're with you from the initial consultation to the final completion.”<cite>Build Right Inc. · Led by CEO Jason Srnsky</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="partners g">
+  <div class="wrap">
+    <div><div class="eyebrow">Trusted partners</div><h2 style="margin-top:10px;font-size:clamp(30px,4vw,42px)">80 business partners and counting.</h2></div>
+    <div class="plist"><span>Buffalo Wild Wings</span><span>Dabbert Custom Homes</span><span>Stenerson Lumber</span><span>Showcase Floors</span><span>Country Classics Cabinets</span><span>Skinner Roofing Fargo</span><span>Opatril Concrete Fargo</span><span>Valley Service</span><span>Techno Metal Post</span><span>Star J LLC</span></div>
+  </div>
+</section>
+
+
+
+<section class="cta g">
+  <div class="wrap"><h2>Ready to build it right?</h2><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-navy" href="#estimate">Get a Free Estimate</a><a class="btn btn-ghost" href="tel:+12182078099">218-207-8099</a></div></div>
+</section>
+
+<section class="block g" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Contact</div><h2 style="margin-top:10px">Let's talk about your project.</h2></div></div>
+    <div class="contact">
+      <div class="ci"><div class="k">Call or text</div><div class="v"><a href="tel:+12182078099">218-207-8099</a></div><p>Missed us on a job site? You'll get a text back right away.</p></div>
+      <div class="ci"><div class="k">Email</div><div class="v"><a href="mailto:buildrightincfm@gmail.com">buildrightincfm@gmail.com</a></div><p>Send plans, photos or questions anytime.</p></div>
+      <div class="ci"><div class="k">Head office</div><div class="v">6020 53rd Ave S, Unit I<br>Fargo, ND 58104</div><p>Serving Fargo, West Fargo, Moorhead and the surrounding area.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot g">
+  <div class="wrap"><img src="/buildright/img/logo.png" alt="Build Right Inc." width="700" height="350"><div>© <span id="yr">2026</span> Build Right Inc. · Fargo, ND · Residential &amp; commercial construction</div></div>
+</footer>
+
+
+
+<div class="mbar"><a class="btn btn-ghost" href="tel:+12182078099">Call</a><a class="btn btn-cedar" href="#estimate">Free Estimate</a></div>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Project photo">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">›</button>
+</div>
+
+<script>
+(() => {
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // estimate form (preview only: nothing is sent)
+  const form = document.getElementById("estimate");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("q_name").value.trim();
+    document.getElementById("qWho").textContent = name ? name.split(" ")[0] : "neighbor";
+    document.getElementById("qForm").style.display = "none";
+    document.getElementById("qDone").classList.add("show");
+  });
+
+  // lightbox
+  const tiles = [...document.querySelectorAll("#gallery .tile")];
+  const lb = document.getElementById("lb"), img = document.getElementById("lbImg"), cap = document.getElementById("lbCap");
+  let idx = 0;
+  const show = i => { idx = (i + tiles.length) % tiles.length; const t = tiles[idx]; img.src = t.querySelector("img").src; img.alt = t.querySelector("img").alt; cap.textContent = t.querySelector("span").textContent; };
+  tiles.forEach((t, i) => t.addEventListener("click", () => { show(i); lb.classList.add("open"); document.getElementById("lbClose").focus(); }));
+  const close = () => { lb.classList.remove("open"); tiles[idx].focus(); };
+  document.getElementById("lbClose").onclick = close;
+  document.getElementById("lbPrev").onclick = () => show(idx - 1);
+  document.getElementById("lbNext").onclick = () => show(idx + 1);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(idx - 1); if (e.key === "ArrowRight") show(idx + 1); });
+
+
+})();
+</script>
+</body>
+</html>

@@ -12,9 +12,12 @@ import CTA from "@/components/CTA";
 import PatternDivider from "@/components/PatternDivider";
 import ContractorProblems from "@/components/ContractorProblems";
 import ContractorBenefits from "@/components/ContractorBenefits";
+import ContractorServices from "@/components/ContractorServices";
 import ContractorWork from "@/components/ContractorWork";
 import ContractorPricing from "@/components/Pricing/ContractorPricing";
 import ChatWidget from "@/components/ChatWidget";
+import MeetTrey from "@/components/MeetTrey";
+import BeforeAfterDemo from "@/components/BeforeAfterDemo";
 
 const HomePage: React.FC = () => {
   return (
@@ -39,7 +42,23 @@ const HomePage: React.FC = () => {
             <ContractorProblems />
           </Section>
 
+          <Section
+            id="services"
+            title="Everything you need to win more jobs. One system."
+            description="No more paying a big marketing company. Here's everything included in your plan, and why it matters."
+          >
+            <ContractorServices />
+          </Section>
+
           <ContractorBenefits />
+
+          <Section
+            id="before-after"
+            title="Your website: before and after."
+            description="What a modern, quote-ready site looks like on your customer's phone."
+          >
+            <BeforeAfterDemo />
+          </Section>
 
           <Section
             id="contractor-work"
@@ -102,6 +121,7 @@ const HomePage: React.FC = () => {
       </div>
 
       <Container>
+        <MeetTrey />
         <CTA />
       </Container>
       <ChatWidget />
