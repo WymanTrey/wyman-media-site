@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { heroDetails } from '@/data/hero';
 import { ctaDetails } from '@/data/cta';
+import MeetTrey from './MeetTrey';
 
 const Hero: React.FC = () => {
     return (
@@ -45,6 +46,8 @@ const Hero: React.FC = () => {
                 </div>
 
                 <p className="mt-6 text-sm text-white/50">No contracts. Cancel the monthly plan anytime.</p>
+
+                <MeetTrey />
             </div>
         </section>
     );

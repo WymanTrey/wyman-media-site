@@ -16,7 +16,7 @@ import ContractorServices from "@/components/ContractorServices";
 import ContractorWork from "@/components/ContractorWork";
 import ContractorPricing from "@/components/Pricing/ContractorPricing";
 import ChatWidget from "@/components/ChatWidget";
-import MeetTrey from "@/components/MeetTrey";
+import CollapsibleNiche from "@/components/CollapsibleNiche";
 import BeforeAfterDemo from "@/components/BeforeAfterDemo";
 
 const HomePage: React.FC = () => {
@@ -80,14 +80,12 @@ const HomePage: React.FC = () => {
 
       <PatternDivider />
 
-      <div id="beauty-spas" className="bg-gray-50">
+      <CollapsibleNiche
+        id="beauty-spas"
+        label="For Salons, Barbers & Spas"
+        teaser="Website, online booking, and automatic Google reviews for booking businesses."
+      >
         <Container>
-          <div className="text-center pt-6 pb-2">
-            <span className="inline-block bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider px-4 py-1.5 rounded-full">
-              For Salons, Barbers &amp; Spas
-            </span>
-          </div>
-
           <Section
             id="problem"
             title="Great work isn't enough anymore."
@@ -118,10 +116,9 @@ const HomePage: React.FC = () => {
 
           <Stats />
         </Container>
-      </div>
+      </CollapsibleNiche>
 
       <Container>
-        <MeetTrey />
         <CTA />
       </Container>
       <ChatWidget />

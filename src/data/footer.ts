@@ -11,15 +11,15 @@ export const footerDetails: {
     quickLinks: [
         {
             text: "How It Works",
-            url: "/#fix"
+            url: "/#how-it-works"
         },
         {
             text: "Our Work",
-            url: "/#work"
+            url: "/#contractor-work"
         },
         {
             text: "Pricing",
-            url: "/#pricing"
+            url: "/#contractor-pricing"
         },
         {
             text: "Contact",

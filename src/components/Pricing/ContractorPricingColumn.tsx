@@ -10,7 +10,7 @@ const ContractorPricingColumn: React.FC<Props> = ({ tier }: Props) => {
     const { name, monthly, features, addOns } = tier;
 
     return (
-        <div className="w-full max-w-sm mx-auto bg-white rounded-2xl border border-gray-200 lg:max-w-full overflow-hidden shadow-lg">
+        <div className="w-full mx-auto bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-lg">
             <div className="h-2 w-full bg-gradient-to-r from-primary to-secondary" />
             <div className="p-6 border-b border-gray-200">
                 <h3 className="text-2xl font-semibold mb-4">{name}</h3>
@@ -28,7 +28,7 @@ const ContractorPricingColumn: React.FC<Props> = ({ tier }: Props) => {
             <div className="p-6 mt-1">
                 <p className="font-bold mb-0 uppercase tracking-wide text-sm">What&apos;s Included</p>
                 <p className="text-foreground-accent mb-5">Cancel any time.</p>
-                <ul className="space-y-4 mb-8">
+                <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2 mb-8">
                     {features.map((feature, index) => (
                         <li key={index} className="flex items-center">
                             <BsFillCheckCircleFill className="h-5 w-5 text-secondary mr-2 shrink-0" />

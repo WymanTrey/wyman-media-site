@@ -4,7 +4,7 @@ import { contractorTier } from "@/data/contractorPricing";
 
 const ContractorPricing: React.FC = () => {
     return (
-        <div className="max-w-md mx-auto">
+        <div className="max-w-3xl mx-auto">
             <ContractorPricingColumn tier={contractorTier} />
         </div>
     )
